@@ -1,5 +1,5 @@
 {
-  "name": "@avi-meet/web",
+  "name": "jode-x-meet-web",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -9,9 +9,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@avi-meet/api-client": "*",
-    "@avi-meet/types": "*",
-    "@livekit/components-styles": "^1.1.5",
     "firebase": "^12.15.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

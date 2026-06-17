@@ -1,5 +1,5 @@
 // ============================================================
-// AVI Meet — Meeting Routes
+// Jode X Meet — Meeting Routes
 // ============================================================
 
 import { Router } from 'express';
@@ -9,9 +9,6 @@ const router = Router();
 
 // Create a new meeting
 router.post('/create', meetingController.createMeeting);
-
-// Generate LiveKit access token
-router.post('/token', meetingController.getToken);
 
 // Get meeting details
 router.get('/:roomName', meetingController.getMeeting);

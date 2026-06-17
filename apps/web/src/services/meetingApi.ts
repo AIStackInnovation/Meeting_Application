@@ -1,16 +1,33 @@
 // ============================================================
-// AVI Meet — Web Meeting API Service
-// Uses the shared api-client, configured for web environment.
+// Jode X Meet — Web Meeting API Service
+// Direct fetch wrapper for the Express server endpoints.
 // ============================================================
 
-import { setBaseUrl, createMeeting, getMeetingToken, getMeeting, checkHealth } from '@avi-meet/api-client';
-import { API_BASE_URL } from '../utils/constants';
-import type { CreateMeetingRequest, CreateMeetingResponse, TokenRequest, TokenResponse, Meeting } from '@avi-meet/types';
+const API_BASE = '';
 
-// Configure API client base URL
-// Empty string = same origin (Vite proxy handles /api → localhost:5000)
-setBaseUrl(API_BASE_URL);
+export interface CreateMeetingRequest {
+  title: string;
+  createdBy: string;
+}
 
-// Re-export all API methods for use in components
-export { createMeeting, getMeetingToken, getMeeting, checkHealth };
-export type { CreateMeetingRequest, CreateMeetingResponse, TokenRequest, TokenResponse, Meeting };
+export interface CreateMeetingResponse {
+  roomName: string;
+  title: string;
+  inviteUrl: string;
+}
+
+/**
+ * Create a new meeting room via the server API.
+ */
+export async function createMeeting(data: CreateMeetingRequest): Promise<CreateMeetingResponse> {
+  const res = await fetch(`${API_BASE}/api/meetings/create`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || `Failed to create meeting: ${res.status}`);
+  }
+  return res.json();
+}

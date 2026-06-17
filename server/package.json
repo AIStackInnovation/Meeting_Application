@@ -1,5 +1,5 @@
 {
-  "name": "@avi-meet/server",
+  "name": "jode-x-meet-server",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -8,11 +8,9 @@
     "start": "node dist/index.js"
   },
   "dependencies": {
-    "@avi-meet/types": "*",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "livekit-server-sdk": "^2.15.4",
     "nanoid": "^5.0.9",
     "socket.io": "^4.8.3",
     "zod": "^3.24.2"

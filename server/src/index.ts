@@ -1,5 +1,5 @@
 // ============================================================
-// AVI Meet — Express & Socket.io Server Entry Point
+// Jode X Meet — Express & Socket.io Server Entry Point
 // ============================================================
 
 import express from 'express';
@@ -233,10 +233,9 @@ const PORT = parseInt(env.PORT, 10);
 server.listen(PORT, () => {
   console.log('');
   console.log('🚀 ═══════════════════════════════════════════');
-  console.log(`   AVI Meet P2P Server running on port ${PORT}`);
+  console.log(`   Jode X Meet Server running on port ${PORT}`);
   console.log(`   Health:    http://localhost:${PORT}/health`);
   console.log(`   Client:    ${env.CLIENT_URL}`);
-  console.log('   LiveKit:   [DISABLED - CUSTOM P2P ENABLED]');
   console.log('   WebRTC:    Socket.io signaling active');
   console.log('═══════════════════════════════════════════════');
   console.log('');

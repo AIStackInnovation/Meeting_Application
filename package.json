@@ -1,25 +1,21 @@
 {
-  "name": "avi-meet",
+  "name": "jode-x-meet",
   "version": "1.0.0",
   "private": true,
-  "description": "AVI Meet — Secure self-hosted video meetings for teams",
+  "description": "Jode X Meet — Secure self-hosted video meetings",
   "workspaces": [
-    "packages/types",
-    "packages/api-client",
     "server",
-    "apps/web",
-    "apps/mobile"
+    "apps/web"
   ],
   "scripts": {
     "dev": "npx -y concurrently \"npm run dev:server\" \"npm run dev:web\"",
     "dev:web": "npm run dev --workspace=apps/web",
     "dev:server": "npm run dev --workspace=server",
-    "dev:mobile": "npm run start --workspace=apps/mobile",
     "build:web": "npm run build --workspace=apps/web",
     "build:server": "npm run build --workspace=server",
     "lint": "echo \"Add linter config (eslint) as needed\"",
-    "clean": "npx -y rimraf node_modules apps/web/node_modules apps/mobile/node_modules server/node_modules packages/types/node_modules packages/api-client/node_modules"
+    "clean": "npx -y rimraf node_modules apps/web/node_modules server/node_modules"
   },
-  "keywords": ["video", "meeting", "livekit", "webrtc"],
+  "keywords": ["video", "meeting", "webrtc"],
   "license": "MIT"
 }

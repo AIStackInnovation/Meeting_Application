@@ -1,0 +1,205 @@
+/* Import LiveKit component styles — must be before @tailwind */
+@import '@livekit/components-styles';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Direct background overrides to guarantee premium light theme ── */
+body, html {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+.bg-navy-950 {
+  background-color: #f8fafc !important;
+}
+.bg-navy-900 {
+  background-color: #ffffff !important;
+}
+.bg-navy-800 {
+  background-color: #f1f5f9 !important;
+}
+.bg-navy-700 {
+  background-color: #e2e8f0 !important;
+}
+.bg-navy-600 {
+  background-color: #cbd5e1 !important;
+}
+.bg-navy-950\/80 {
+  background-color: rgba(248, 250, 252, 0.8) !important;
+}
+.bg-navy-950\/50 {
+  background-color: rgba(248, 250, 252, 0.5) !important;
+}
+.bg-navy-900\/60 {
+  background-color: rgba(255, 255, 255, 0.6) !important;
+}
+.bg-navy-900\/95 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+.bg-navy-900\/30 {
+  background-color: rgba(255, 255, 255, 0.3) !important;
+}
+.bg-navy-900\/20 {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+.bg-navy-950\/40 {
+  background-color: rgba(248, 250, 252, 0.4) !important;
+}
+
+
+
+/* ── AVI Meet — Global Styles ─────────────────────────────── */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-navy-950 text-navy-50 font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-navy-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-navy-600;
+  }
+}
+
+/* ── Component layer ──────────────────────────────────────── */
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply bg-navy-900 border border-navy-700/50 rounded-2xl shadow-sm;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-cyan-600 to-blue-700 bg-clip-text text-transparent;
+  }
+
+  /* Subtle glow effect */
+  .glow-ring {
+    @apply ring-1 ring-cyan-400/20 shadow-glow;
+  }
+}
+
+/* ── Animations ───────────────────────────────────────────── */
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(34, 211, 238, 0.05); }
+  50% { box-shadow: 0 0 40px rgba(34, 211, 238, 0.15); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Staggered animation delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+
+/* ── Utilities overrides for light theme ───────────────────── */
+@layer utilities {
+  /* Class to force true white text on active buttons and elements */
+  .keep-white {
+    color: #ffffff !important;
+  }
+
+  /* Map text-white to dark body text in standard layouts */
+  .text-white:not(.keep-white) {
+    color: #0f172a !important;
+  }
+
+  /* Contrast enhancements for light backgrounds */
+  .text-gray-100:not(.keep-white) { color: #1e293b !important; }
+  .text-gray-300:not(.keep-white) { color: #334155 !important; }
+  .text-gray-400:not(.keep-white) { color: #475569 !important; }
+  .text-gray-500:not(.keep-white) { color: #64748b !important; }
+
+  /* Map border-white/5, 10, 20 etc to dark transparent borders */
+  .border-white\/5 { border-color: rgba(15, 23, 42, 0.06) !important; }
+  .border-white\/10 { border-color: rgba(15, 23, 42, 0.12) !important; }
+  .border-white\/20 { border-color: rgba(15, 23, 42, 0.2) !important; }
+
+  /* Fix for button variants to retain their white text */
+  .bg-gradient-to-r,
+  .bg-cyan-500,
+  .bg-cyan-600,
+  .bg-red-500,
+  .bg-red-600,
+  .bg-emerald-500,
+  .bg-emerald-600,
+  .bg-blue-600 {
+    color: #ffffff !important;
+  }
+
+  /* Prevent icon elements that use text-white from turning black on dark buttons */
+  .bg-gradient-to-r *,
+  .bg-cyan-500 *,
+  .bg-cyan-600 *,
+  .bg-red-500 *,
+  .bg-red-600 *,
+  .bg-emerald-500 *,
+  .bg-emerald-600 *,
+  .bg-blue-600 * {
+    color: #ffffff !important;
+  }
+}
+
+/* ── LiveKit style overrides for light theme ───────────────── */
+
+.lk-room-container {
+  --lk-bg: #f8fafc;
+  --lk-bg2: #ffffff;
+  --lk-bg3: #f1f5f9;
+  --lk-control-bg: #f1f5f9;
+  --lk-control-hover-bg: #e2e8f0;
+  --lk-fg: #0f172a;
+  --lk-border-color: rgba(15, 23, 42, 0.1);
+  --lk-danger: #ef4444;
+  height: 100%;
+}
